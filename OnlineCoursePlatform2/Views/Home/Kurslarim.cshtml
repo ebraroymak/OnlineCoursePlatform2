@@ -1,0 +1,47 @@
+﻿@model IEnumerable<OnlineCoursePlatform.Models.Course>
+
+@{
+    ViewData["Title"] = "Kurslarım";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Kurslarım</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz kursunuz yok. Yeni kurs eklemek için <a asp-controller="Course" asp-action="Ekle">tıklayın</a>.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var kurs in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0">@kurs.Title</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                <strong>Kurs ID:</strong> @kurs.Id<br />
+                                <strong>Kategori:</strong> @(kurs.Category?.Name ?? "Kategorisiz")<br />
+                                <strong>Ders Sayısı:</strong> @(kurs.Lessons?.Count ?? 0)
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent d-flex justify-content-between">
+                            <a asp-controller="Course" asp-action="Details" asp-route-id="@kurs.Id"
+                               class="btn btn-sm btn-info text-white">Detay</a>
+                            <a asp-controller="Course" asp-action="Edit" asp-route-id="@kurs.Id"
+                               class="btn btn-sm btn-warning">Düzenle</a>
+                            <a asp-controller="Course" asp-action="Sil" asp-route-id="@kurs.Id"
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Bu kursu silmek istediğinize emin misiniz?')">Sil</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

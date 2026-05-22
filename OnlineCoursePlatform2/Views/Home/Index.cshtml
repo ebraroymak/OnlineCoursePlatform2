@@ -1,0 +1,171 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+    var userId = Context.Session.GetInt32("UserId");
+    var kullaniciAdi = Context.Session.GetString("KullaniciAdi");
+
+    if (string.IsNullOrEmpty(kullaniciAdi))
+    {
+        kullaniciAdi = "Değerli Üyemiz";
+    }
+}
+
+<style>
+    .welcome-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 20px;
+    }
+
+    .feature-icon {
+        font-size: 3rem;
+        color: #667eea;
+        margin-bottom: 15px;
+    }
+
+    .course-card {
+        transition: transform 0.3s ease;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        cursor: pointer;
+    }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+    .quick-link {
+        background-color: #f8f9fa;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+        .quick-link:hover {
+            background-color: #e9ecef;
+            transform: scale(1.02);
+        }
+
+    .clickable-feature {
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+    }
+
+        .clickable-feature:hover {
+            transform: translateY(-5px);
+        }
+</style>
+
+<!-- Hoş Geldin Kartı -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card welcome-card shadow">
+            <div class="card-body p-5">
+                <h2 class="card-title mb-3">🎉 Hoş geldin, @kullaniciAdi!</h2>
+                <p class="card-text lead">Online kurs platformuna hoş geldin. Öğrenmeye hemen başla, yeni beceriler kazan!</p>
+                <a href="/Home/Kurslarim" class="btn btn-light btn-lg mt-2">
+                    📚 Kurslarıma Git
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Öne Çıkan Özellikler -->
+<div class="row text-center mb-5">
+    <div class="col-md-4 mb-3 clickable-feature" onclick="location.href='/Course/Index'">
+        <div class="feature-icon">
+            <i class="bi bi-play-circle-fill"></i>
+        </div>
+        <h4>🎬 Kaliteli Video Dersler</h4>
+        <p class="text-muted">Uzman eğitmenler tarafından hazırlanmış profesyonel içerikler</p>
+    </div>
+    <div class="col-md-4 mb-3 clickable-feature" onclick="location.href='/Home/Sertifikalarim'">
+        <div class="feature-icon">
+            <i class="bi bi-trophy-fill"></i>
+        </div>
+        <h4>🏆 Sertifika</h4>
+        <p class="text-muted">Kursları tamamla, başarını belgele</p>
+    </div>
+    <div class="col-md-4 mb-3 clickable-feature" onclick="location.href='/Home/EsnekOgrenme'">
+        <div class="feature-icon">
+            <i class="bi bi-clock-history"></i>
+        </div>
+        <h4>⏰ Esnek Öğrenme</h4>
+        <p class="text-muted">Kendi hızında öğren, 7/24 erişim</p>
+    </div>
+</div>
+
+<!-- Popüler Kurslar -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h3>📖 Popüler Kurslar</h3>
+        <hr class="mb-4" style="width: 80px; height: 4px; background: #667eea; border: none;">
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card course-card h-100" onclick="location.href='/Course/Details/1'">
+            <div class="card-body">
+                <h5 class="card-title">🎯 C# Programlama Temelleri</h5>
+                <p class="card-text text-muted">Sıfırdan ileri seviyeye C# programlama öğrenin.</p>
+                <span class="badge bg-primary">Başlangıç</span>
+                <span class="badge bg-info text-dark">15 Ders</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card course-card h-100" onclick="location.href='/Course/Details/2'">
+            <div class="card-body">
+                <h5 class="card-title">🚀 ASP.NET Core MVC</h5>
+                <p class="card-text text-muted">Modern web uygulamaları geliştirmeyi öğrenin.</p>
+                <span class="badge bg-primary">Orta Seviye</span>
+                <span class="badge bg-info text-dark">20 Ders</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card course-card h-100" onclick="location.href='/Course/Details/3'">
+            <div class="card-body">
+                <h5 class="card-title">🐍 Python Programlama</h5>
+                <p class="card-text text-muted">Veri bilimi ve yapay zeka için Python öğrenin.</p>
+                <span class="badge bg-primary">Başlangıç</span>
+                <span class="badge bg-info text-dark">12 Ders</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hızlı Erişim Butonları -->
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="quick-link">
+            <i class="bi bi-journal-bookmark-fill fs-1 text-primary"></i>
+            <h4 class="mt-2">Kurslarım</h4>
+            <p>Kayıtlı olduğun kursları görüntüle</p>
+            <a href="/Home/Kurslarim" class="btn btn-outline-primary">Git</a>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="quick-link">
+            <i class="bi bi-person-circle fs-1 text-primary"></i>
+            <h4 class="mt-2">Profilim</h4>
+            <p>Profil bilgilerini düzenle</p>
+            <a href="/Account/Profil" class="btn btn-outline-primary">Git</a>
+        </div>
+    </div>
+</div>
+
+<!-- Önerilen Kurslar Bölümü -->
+<div class="row mt-5">
+    <div class="col-12">
+        <h3>🎯 Senin için önerilen kurslar</h3>
+        <hr />
+        @await Component.InvokeAsync("OnerilenKurslar")
+    </div>
+</div>

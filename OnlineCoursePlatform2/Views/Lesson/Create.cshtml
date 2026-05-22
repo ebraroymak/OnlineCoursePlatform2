@@ -1,0 +1,92 @@
+﻿@model OnlineCoursePlatform.Models.Lesson
+
+@{
+    ViewData["Title"] = "Ders Ekle";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3>@ViewBag.CourseTitle - Yeni Ders Ekle</h3>
+                </div>
+                <div class="card-body">
+
+                    <!-- 🔍 TEST: COURSEID DEĞERİNİ GÖSTER -->
+                    <div class="alert alert-info">
+                        <strong>🔍 Test Bilgisi:</strong><br>
+                        CourseId Değeri: <strong>@ViewBag.CourseId</strong>
+                    </div>
+
+                    <!-- 🔍 HATA MESAJLARINI GÖSTER -->
+                    @if (!ViewContext.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+                            <strong>❌ Lütfen aşağıdaki hataları düzeltin:</strong>
+                            <ul>
+                                @foreach (var key in ViewContext.ModelState.Keys)
+                                {
+                                    foreach (var error in ViewContext.ModelState[key].Errors)
+                                    {
+                                        <li>@key: @error.ErrorMessage</li>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <!-- CourseId hem hidden hem de görünür input olarak gönderiliyor -->
+                        <input type="hidden" name="CourseId" value="@ViewBag.CourseId" />
+                        <input type="hidden" asp-for="CourseId" value="@ViewBag.CourseId" />
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Title" class="control-label fw-bold"></label>
+                            <input asp-for="Title" class="form-control" placeholder="Örn: Giriş, Değişkenler, Döngüler..." />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <!-- 🎥 VİDEO URL ALANI -->
+                        <div class="form-group mb-3">
+                            <label asp-for="VideoUrl" class="control-label fw-bold">🎥 Video URL</label>
+                            <input name="VideoUrl" class="form-control"
+                                   placeholder="Örn: https://www.youtube.com/watch?v=abc123" />
+                            <small class="text-muted">YouTube, Vimeo veya benzeri video platformlarından video linki yapıştırın. (Zorunlu değil)</small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Content" class="control-label fw-bold"></label>
+                            <textarea asp-for="Content" class="form-control" rows="5" placeholder="Ders içeriği..."></textarea>
+                            <span asp-validation-for="Content" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Order" class="control-label fw-bold"></label>
+                            <input asp-for="Order" class="form-control" type="number" min="1" />
+                            <span asp-validation-for="Order" class="text-danger"></span>
+                            <small class="text-muted">Boş bırakırsanız otomatik sıralanır</small>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Kaydet
+                            </button>
+                            <a asp-action="Index" asp-route-courseId="@ViewBag.CourseId" class="btn btn-secondary">
+                                <i class="bi bi-x-circle"></i> İptal
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

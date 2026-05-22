@@ -1,0 +1,249 @@
+﻿@model OnlineCoursePlatform.Models.Course
+
+@{
+    ViewData["Title"] = "Kurs Detayı";
+}
+
+<div class="container mt-4">
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <!-- 🆕 KAPAK RESMİ (YENİ EKLENDİ) -->
+                @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+                {
+                    <img src="@Model.CoverImageUrl" class="card-img-top" alt="@Model.Title"
+                         style="max-height: 300px; object-fit: cover;" />
+                }
+
+                <div class="card-header bg-primary text-white">
+                    <h2>@Model.Title</h2>
+                </div>
+                <div class="card-body">
+
+                    @if (Model.Category != null)
+                    {
+                        <p>
+                            <strong>Kategori:</strong>
+                            <span class="badge bg-info">@Model.Category.Name</span>
+                        </p>
+                    }
+                    else
+                    {
+                        <p>
+                            <strong>Kategori:</strong>
+                            <span class="badge bg-secondary">Kategorisiz</span>
+                        </p>
+                    }
+
+                    <p>
+                        <strong>Kurs ID:</strong> @Model.Id
+                    </p>
+
+                    <p>
+                        <strong>Oluşturan Kullanıcı ID:</strong> @Model.UserId
+                    </p>
+
+                    <hr />
+
+                    <h4>Kurs Hakkında</h4>
+                    <p class="text-muted">
+                        Bu kurs hakkında henüz bir açıklama eklenmemiş.
+                    </p>
+
+                    <hr />
+
+                    <!-- DERSLER BÖLÜMÜ -->
+                    <h4>📖 Dersler</h4>
+                    @if (Model.Lessons != null && Model.Lessons.Any())
+                    {
+                        <div class="list-group mb-3">
+                            @foreach (var lesson in Model.Lessons.OrderBy(l => l.Order))
+                            {
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="badge bg-secondary me-2">@lesson.Order</span>
+                                        <strong>@lesson.Title</strong>
+                                        @if (!string.IsNullOrEmpty(lesson.VideoUrl))
+                                        {
+                                            <span class="badge bg-info ms-2">
+                                                <i class="bi bi-play-circle"></i> Video
+                                            </span>
+                                        }
+                                    </div>
+                                    <div>
+                                        <a asp-controller="Lesson" asp-action="Details" asp-route-id="@lesson.Id"
+                                           class="btn btn-sm btn-info">
+                                            <i class="bi bi-eye"></i> İzle
+                                        </a>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a asp-controller="Lesson" asp-action="Index" asp-route-courseId="@Model.Id"
+                               class="btn btn-primary btn-sm">
+                                <i class="bi bi-gear"></i> Dersleri Yönet
+                            </a>
+                            <a asp-action="Sertifika" asp-route-id="@Model.Id" class="btn btn-success btn-sm">
+                                <i class="bi bi-award"></i> Sertifika Al
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Bu kursa henüz ders eklenmemiş.</p>
+                        <a asp-controller="Lesson" asp-action="Create" asp-route-courseId="@Model.Id"
+                           class="btn btn-primary btn-sm">
+                            <i class="bi bi-plus-circle"></i> İlk Dersi Ekle
+                        </a>
+                    }
+
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4>Kurs Bilgileri</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>Kayıtlı Öğrenci:</strong> 0</p>
+                    <p><strong>Toplam Ders:</strong> @(Model.Lessons?.Count ?? 0)</p>
+                    <p><strong>Oluşturulma:</strong> @DateTime.Now.ToShortDateString()</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- İLGİLİ KURSLAR BÖLÜMÜ -->
+    @if (ViewBag.IlgiliKurslar != null && ViewBag.IlgiliKurslar.Count > 0)
+    {
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h4 class="mb-0">📚 Bu Kategoriyle İlgili Diğer Kurslar</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            @foreach (var ilgiliKurs in ViewBag.IlgiliKurslar)
+                            {
+                                <div class="col-md-3 mb-3">
+                                    <div class="card h-100 shadow-sm">
+                                        <div class="card-body">
+                                            <h6 class="card-title">@ilgiliKurs.Title</h6>
+                                            @if (ilgiliKurs.Category != null)
+                                            {
+                                                <span class="badge bg-info mb-2">📁 @ilgiliKurs.Category.Name</span>
+                                            }
+                                            <p class="card-text text-muted small">@(ilgiliKurs.Lessons?.Count ?? 0) ders</p>
+                                            <a asp-action="Details" asp-route-id="@ilgiliKurs.Id" class="btn btn-sm btn-outline-primary">
+                                                İncele →
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="alert alert-info">
+                    📢 Bu kategoride başka kurs bulunmuyor. Aynı kategorideki diğer kurslar burada görünecek.
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- ========== YORUMLAR BÖLÜMÜ ========== -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Yorumlar</h4>
+                    <button type="button" class="btn btn-light btn-sm" data-bs-toggle="collapse" data-bs-target="#yorumEkleForm">
+                        ➕ Yorum Ekle
+                    </button>
+                </div>
+
+                <!-- YORUM EKLEME FORMU -->
+                <div class="p-3 collapse" id="yorumEkleForm" style="background-color: #f8f9fa;">
+                    <h5>Yorum Ekle</h5>
+                    <form asp-controller="Yorum" asp-action="YorumEkle" method="post">
+                        <input type="hidden" name="KursId" value="@Model.Id" />
+                        <input type="hidden" name="KullaniciId" value="@ViewBag.KullaniciId" />
+
+                        <div class="mb-3">
+                            <label for="YorumMetni" class="form-label">Yorumunuz:</label>
+                            <textarea class="form-control" id="YorumMetni" name="YorumMetni" rows="3" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Puan" class="form-label">Puan (1-5):</label>
+                            <select class="form-control" id="Puan" name="Puan">
+                                <option value="">Puan vermek istemiyorum</option>
+                                <option value="1">1 - Çok Kötü</option>
+                                <option value="2">2 - Kötü</option>
+                                <option value="3">3 - Orta</option>
+                                <option value="4">4 - İyi</option>
+                                <option value="5">5 - Mükemmel</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Yorumu Gönder</button>
+                    </form>
+                </div>
+
+                <!-- YORUM LİSTESİ -->
+                <div class="card-body">
+                    @if (ViewBag.Yorumlar != null && ViewBag.Yorumlar.Count > 0)
+                    {
+                        foreach (var yorum in ViewBag.Yorumlar)
+                        {
+                            <div class="border rounded p-3 mb-3" style="background-color: #f9f9f9;">
+                                <div class="d-flex justify-content-between">
+                                    <strong>Kullanıcı ID: @yorum.KullaniciId</strong>
+                                    <small class="text-muted">@yorum.OlusturulmaTarihi.ToString("dd.MM.yyyy HH:mm")</small>
+                                </div>
+                                <p class="mt-2 mb-1">@yorum.YorumMetni</p>
+                                @if (yorum.Puan != null)
+                                {
+                                    <div>
+                                        <span class="badge bg-warning text-dark">Puan: @yorum.Puan/5</span>
+                                    </div>
+                                }
+
+                                @if (yorum.KullaniciId == ViewBag.KullaniciId)
+                                {
+                                    <div class="text-end mt-2">
+                                        <a asp-controller="Yorum" asp-action="Sil" asp-route-id="@yorum.Id"
+                                           class="btn btn-danger btn-sm"
+                                           onclick="return confirm('Yorumunuzu silmek istediğinize emin misiniz?')">
+                                            🗑️ Sil
+                                        </a>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted">Henüz yorum yapılmamış. İlk yorumu sen yap!</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

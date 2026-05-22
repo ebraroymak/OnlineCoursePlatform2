@@ -1,0 +1,78 @@
+﻿
+@model OnlineCoursePlatform.Models.Course
+
+@{
+    ViewData["Title"] = "Kurs Detayı";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h2>@Model.Title</h2>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Kurs Bilgileri</h5>
+                    <hr />
+
+                    <dl class="row">
+                        <dt class="col-sm-3">Kategori:</dt>
+                        <dd class="col-sm-9">@(Model.Category?.Name ?? "Kategori Yok")</dd>
+
+                        <dt class="col-sm-3">Toplam Ders:</dt>
+                        <dd class="col-sm-9">@(Model.Lessons?.Count() ?? 0)</dd>
+
+                        <dt class="col-sm-3">Kurs ID:</dt>
+                        <dd class="col-sm-9">@Model.Id</dd>
+                    </dl>
+
+                    @if (Model.Lessons != null && Model.Lessons.Any())
+                    {
+                        <h5 class="mt-4">Ders Listesi</h5>
+                        <hr />
+                        <div class="list-group">
+                            @foreach (var ders in Model.Lessons.OrderBy(l => l.Order))
+                            {
+                                <div class="list-group-item">
+                                    <h6>@ders.Order. @ders.Title</h6>
+                                    @if (!string.IsNullOrEmpty(ders.Content))
+                                    {
+                                        <p class="mb-1 text-muted">@ders.Content</p>
+                                    }
+                                    @if (!string.IsNullOrEmpty(ders.VideoUrl))
+                                    {
+                                        <span class="badge bg-info">Video var</span>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info mt-4">
+                            Bu kursa henüz ders eklenmemiş.
+                        </div>
+                    }
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Kurslarim" class="btn btn-secondary">Geri Dön</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5>Kurs İşlemleri</h5>
+                </div>
+                <div class="card-body">
+                    <p>Buradan kursla ilgili işlemleri yapabilirsiniz.</p>
+                    <a asp-action="DersEkle" asp-route-id="@Model.Id" class="btn btn-primary w-100 mb-2">Ders Ekle</a>
+                    <a asp-action="KursDuzenle" asp-route-id="@Model.Id" class="btn btn-warning w-100 mb-2">Kursu Düzenle</a>
+                    <a asp-action="KursSil" asp-route-id="@Model.Id" class="btn btn-danger w-100" onclick="return confirm('Bu kursu silmek istediğinize emin misiniz?')">Kursu Sil</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

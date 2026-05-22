@@ -1,0 +1,82 @@
+﻿@model OnlineCoursePlatform.Models.Lesson
+
+@{
+    ViewData["Title"] = Model.Title;
+    var userId = Context.Session.GetInt32("UserId");
+    var isCompleted = ViewBag.IsCompleted != null && ViewBag.IsCompleted == true;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2>@Model.Title</h2>
+                </div>
+                <div class="card-body">
+
+                    <!-- 🎥 VİDEO BÖLÜMÜ -->
+                    @if (!string.IsNullOrEmpty(Model.VideoUrl))
+                    {
+                        <div class="ratio ratio-16x9 mb-4">
+                            <iframe src="@Model.VideoUrl"
+                                    title="Video"
+                                    frameborder="0"
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            📢 Bu derse henüz video eklenmemiş.
+                        </div>
+                    }
+
+                    <!-- DERS İÇERİĞİ -->
+                    @if (!string.IsNullOrEmpty(Model.Content))
+                    {
+                        <hr />
+                        <h4>📖 Ders İçeriği</h4>
+                        <p class="text-muted">@Model.Content</p>
+                    }
+
+                    <hr />
+
+                    <!-- ✅ DERSİ TAMAMLA BUTONU -->
+                    @if (!isCompleted)
+                    {
+                        <form asp-controller="Lesson" asp-action="CompleteLesson" method="post" class="mb-3">
+                            <input type="hidden" name="lessonId" value="@Model.Id" />
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> ✅ Dersi Tamamla
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="alert alert-success mb-3">
+                            <i class="bi bi-check-circle-fill"></i> 🎉 Bu dersi zaten tamamladınız! 🎉
+                        </div>
+                    }
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-controller="Course" asp-action="Details" asp-route-id="@Model.CourseId" class="btn btn-secondary">
+                            ⬅️ Kursa Dön
+                        </a>
+                        <div>
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                                ✏️ Düzenle
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger"
+                               onclick="return confirm('Bu dersi silmek istediğinize emin misiniz?')">
+                                🗑️ Sil
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

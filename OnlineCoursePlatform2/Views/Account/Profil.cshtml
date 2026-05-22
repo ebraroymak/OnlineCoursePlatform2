@@ -1,0 +1,86 @@
+﻿@model OnlineCoursePlatform.Models.User
+
+@{
+    ViewData["Title"] = "Profilim";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h2>Profil Bilgilerim</h2>
+                </div>
+                <div class="card-body">
+
+                    @if (ViewBag.Mesaj != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="bi bi-check-circle-fill"></i> @ViewBag.Mesaj
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    @if (ViewBag.Hata != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill"></i> @ViewBag.Hata
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <div class="text-center mb-4">
+                        <!-- Avatar alanı (şimdilik placeholder) -->
+                        <div style="width: 150px; height: 150px; border-radius: 50%; background-color: #e9ecef; margin: 0 auto; display: flex; align-items: center; justify-content: center; border: 3px solid #007bff;">
+                            <span style="font-size: 48px; color: #6c757d;">👤</span>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary mt-2">Fotoğraf Değiştir</button>
+                    </div>
+
+                    <form asp-action="ProfilGuncelle" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label class="form-label">Ad</label>
+                            <input asp-for="Ad" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Soyad</label>
+                            <input asp-for="Soyad" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input asp-for="Email" class="form-control" readonly />
+                            <small class="text-muted">Email adresi değiştirilemez</small>
+                        </div>
+
+                        <hr />
+                        <h5>Şifre Değiştir</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mevcut Şifre</label>
+                            <input type="password" name="mevcutSifre" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Yeni Şifre</label>
+                            <input type="password" name="yeniSifre" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Yeni Şifre Tekrar</label>
+                            <input type="password" name="yeniSifreTekrar" class="form-control" />
+                        </div>
+
+                        <div class="text-end">
+                            <a asp-action="Kurslarim" asp-controller="Home" class="btn btn-secondary">Geri</a>
+                            <button type="submit" class="btn btn-primary">Bilgileri Güncelle</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

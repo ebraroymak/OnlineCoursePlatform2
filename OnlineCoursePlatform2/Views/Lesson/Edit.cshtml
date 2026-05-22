@@ -1,0 +1,67 @@
+﻿@model OnlineCoursePlatform.Models.Lesson
+
+@{
+    ViewData["Title"] = "Ders Düzenle";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h3>Ders Düzenle</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="CourseId" />
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Title" class="control-label fw-bold"></label>
+                            <input asp-for="Title" class="form-control" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <!-- 🎥 VİDEO URL ALANI (DÜZENLENDİ) -->
+                        <div class="form-group mb-3">
+                            <label asp-for="VideoUrl" class="control-label fw-bold">🎥 Video URL</label>
+                            <input asp-for="VideoUrl" class="form-control"
+                                   placeholder="Örn: https://www.youtube.com/watch?v=abc123" />
+                            <span asp-validation-for="VideoUrl" class="text-danger"></span>
+                            <small class="text-muted">YouTube, Vimeo veya benzeri video platformlarından video linki yapıştırın.</small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Content" class="control-label fw-bold"></label>
+                            <textarea asp-for="Content" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="Content" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Order" class="control-label fw-bold"></label>
+                            <input asp-for="Order" class="form-control" type="number" min="1" />
+                            <span asp-validation-for="Order" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-save"></i> Güncelle
+                            </button>
+                            <a asp-action="Index" asp-route-courseId="@Model.CourseId" class="btn btn-secondary">
+                                <i class="bi bi-x-circle"></i> İptal
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

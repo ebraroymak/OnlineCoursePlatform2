@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Ders Ekle";
+    var kursAdi = ViewBag.KursAdi as string;
+    var kursId = ViewBag.KursId as int?;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h2>@kursAdi - Ders Ekle</h2>
+                </div>
+                <div class="card-body">
+                    <form method="post" action="/Home/DersEkle">
+                        <!-- Kurs ID'yi gizli olarak gönder -->
+                        <input type="hidden" name="kursId" value="@kursId" />
+
+                        <!-- Ders Başlığı -->
+                        <div class="form-group mb-3">
+                            <label>Ders Başlığı</label>
+                            <input type="text" name="title" class="form-control" required />
+                        </div>
+
+                        <!-- Ders Sırası -->
+                        <div class="form-group mb-3">
+                            <label>Ders Sırası</label>
+                            <input type="number" name="order" class="form-control" value="1" min="1" required />
+                        </div>
+
+                        <!-- Ders İçeriği -->
+                        <div class="form-group mb-3">
+                            <label>Ders İçeriği</label>
+                            <textarea name="content" class="form-control" rows="5"></textarea>
+                        </div>
+
+                        <!-- Video URL -->
+                        <div class="form-group mb-3">
+                            <label>Video URL (opsiyonel)</label>
+                            <input type="text" name="videoUrl" class="form-control" />
+                        </div>
+
+                        <!-- Butonlar -->
+                        <button type="submit" class="btn btn-primary">Dersi Kaydet</button>
+                        <a asp-action="Details" asp-route-id="@kursId" class="btn btn-secondary">İptal</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+﻿@model List<OnlineCoursePlatform.Models.Course>
+
+@{
+    ViewData["Title"] = "Sertifikalarım";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">🏆 Sertifikalarım</h2>
+    <p class="text-muted mb-4">Tamamladığın kursların sertifikalarını buradan alabilirsin.</p>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            📢 Henüz hiçbir kursu tamamlamadın. Bir kursu tamamladığında sertifika almaya hak kazanırsın.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var course in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@course.Title</h5>
+                            <p class="card-text text-muted">Bu kursu başarıyla tamamladın! 🎉</p>
+                            <a href="/Course/Sertifika/@course.Id" class="btn btn-success">
+                                🎓 Sertifikayı Görüntüle
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,180 @@
+﻿@{
+    ViewData["Title"] = "Kayıt Ol";
+    Layout = null;  // Layout kullanma
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .register-container {
+        width: 100%;
+        max-width: 450px;
+        margin: 20px;
+    }
+
+    .register-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+    }
+
+    .register-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px 30px;
+        text-align: center;
+        color: white;
+    }
+
+        .register-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .register-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+
+    .register-body {
+        padding: 40px 30px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+            .form-group input:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+    .btn-register {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+    .error-message {
+        background: #fee;
+        color: #c00;
+        padding: 12px 15px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        border-left: 4px solid #c00;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 2px solid #f0f0f0;
+    }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .login-link a:hover {
+                color: #764ba2;
+                text-decoration: underline;
+            }
+</style>
+
+<div class="register-container">
+    <div class="register-card">
+        <div class="register-header">
+            <h1>📚 OnlineCoursePlatform</h1>
+            <p>Yeni hesap oluştur, öğrenmeye başla</p>
+        </div>
+
+        <div class="register-body">
+            @if (ViewBag.Hata != null)
+            {
+                <div class="error-message">
+                    <i class="bi bi-exclamation-triangle-fill"></i> @ViewBag.Hata
+                </div>
+            }
+
+            <form method="post" action="/Account/Register">
+                <div class="form-group">
+                    <label>Ad</label>
+                    <input type="text" name="ad" placeholder="Adınız" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Soyad</label>
+                    <input type="text" name="soyad" placeholder="Soyadınız" required />
+                </div>
+
+                <div class="form-group">
+                    <label>E-posta Adresi</label>
+                    <input type="email" name="email" placeholder="ornek@email.com" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Şifre</label>
+                    <input type="password" name="sifre" placeholder="••••••••" required />
+                </div>
+
+                <button type="submit" class="btn-register">
+                    <i class="bi bi-person-plus"></i> Kayıt Ol
+                </button>
+
+                <div class="login-link">
+                    <span>Zaten hesabın var mı? </span>
+                    <a href="/Account/Login">Giriş Yap</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

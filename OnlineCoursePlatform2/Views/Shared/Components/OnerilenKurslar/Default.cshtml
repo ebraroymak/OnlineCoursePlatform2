@@ -1,0 +1,27 @@
+﻿@model List<OnlineCoursePlatform.Models.Course>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        📢 Henüz yeterli veri yok. Ders tamamladıkça sana özel kurs önerileri burada görünecek.
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var course in Model)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@course.Title</h5>
+                        <p class="card-text text-muted">📁 @course.Category?.Name</p>
+                        <a asp-controller="Course" asp-action="Details" asp-route-id="@course.Id" class="btn btn-sm btn-outline-primary">
+                            İncele →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

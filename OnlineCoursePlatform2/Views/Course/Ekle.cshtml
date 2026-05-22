@@ -1,0 +1,49 @@
+﻿@model OnlineCoursePlatform.Models.Course
+
+@{
+    ViewData["Title"] = "Yeni Kurs Ekle";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3>Yeni Kurs Ekle</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Kurs Adı</label>
+                            <input type="text" name="Title" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Kategori</label>
+                            <select name="CategoryId" class="form-control">
+                                <option value="">-- Kategori Seçin --</option>
+                                @foreach (var kategori in ViewBag.Kategoriler)
+                                {
+                                    <option value="@kategori.Id">@kategori.Name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- 🆕 KAPAK RESMİ URL ALANI (YENİ EKLENDİ) -->
+                        <div class="mb-3">
+                            <label class="form-label">🖼️ Kapak Resmi URL</label>
+                            <input type="text" name="CoverImageUrl" class="form-control"
+                                   placeholder="https://picsum.photos/id/1/300/200" />
+                            <small class="text-muted">Bir resim URL'si girin (isteğe bağlı)</small>
+                        </div>
+
+                        <div class="text-end">
+                            <a href="/Course/Index" class="btn btn-secondary">Geri</a>
+                            <button type="submit" class="btn btn-primary">Kaydet</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Admin Paneli";
+}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container mt-4">
+    <h1 class="mb-4">📊 Admin Paneli</h1>
+
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">👥 Toplam Kullanıcı</h5>
+                    <h2>@ViewBag.TotalUsers</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">📘 Toplam Kurs</h5>
+                    <h2>@ViewBag.TotalCourses</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title">📄 Toplam Ders</h5>
+                    <h2>@ViewBag.TotalLessons</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h5 class="card-title">✅ Tamamlanan Ders</h5>
+                    <h2>@ViewBag.TotalCompletedLessons</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

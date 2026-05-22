@@ -1,0 +1,21 @@
+﻿@model IEnumerable<Yorum>
+@{
+    ViewData["Title"] = "Yorumlar";
+}
+
+<h2>Yorumlar</h2>
+
+@if (!Model.Any())
+{
+    <p>Henüz yorum yok.</p>
+}
+else
+{
+    @foreach (var yorum in Model)
+    {
+        <div class="yorum-kutusu">
+            <p><strong>Yorum:</strong> @yorum.Icerik</p>
+            <p><small>@yorum.OlusturulmaTarihi</small></p>
+        </div>
+    }
+}
